@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кропка — книги, которые звучат</title>
+<meta name="description" content="Читалка, в которой книга звучит: шаги, метель, колокол — ровно там, где это написано в тексте.">
+<meta property="og:title" content="Кропка — книги, которые звучат">
+<meta property="og:description" content="Читаешь сам — а книга звучит. Звук идёт за твоим чтением.">
+<meta property="og:image" content="poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ED6F5C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@700;800&family=Literata:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EFEBE2; --card: #F7F5EF; --ink: #15140F; --ink-soft: #2A2620;
+    --ink-mute: #494332; --hair: #D8D2C4; --coral: #ED6F5C; --coral-text: #A63A1F;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15140F; --card: #211F18; --ink: #EFE7D2; --ink-soft: #D9D2C0;
+      --ink-mute: #A8A294; --hair: #3A3629; --coral-text: #ED6F5C;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.55 Inter, system-ui, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 56px 0 24px; }
+  .meta {
+    font: 500 12px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-mute); display: flex; align-items: center; gap: 10px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); display: inline-block; }
+  h1 {
+    font: 800 clamp(44px, 10vw, 76px)/1 "Inter Tight", Inter, sans-serif;
+    letter-spacing: -.02em; margin: 18px 0 14px;
+  }
+  .lead { font: italic 400 clamp(19px, 3.6vw, 23px)/1.45 Literata, Georgia, serif; color: var(--ink-soft); margin: 0; }
+  video {
+    width: 100%; display: block; border-radius: 18px; border: 1px solid var(--hair);
+    background: #000; margin: 28px 0 8px;
+  }
+  .cap { font-size: 13px; color: var(--ink-mute); margin: 0; }
+  section { padding: 36px 0; border-top: 1px solid var(--hair); }
+  h2 {
+    font: 700 13px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--coral-text); margin: 0 0 18px;
+  }
+  p { margin: 0 0 14px; color: var(--ink-soft); }
+  .steps { display: grid; gap: 14px; counter-reset: s; padding: 0; margin: 0; list-style: none; }
+  .steps li {
+    background: var(--card); border: 1px solid var(--hair); border-radius: 14px;
+    padding: 16px 18px 16px 54px; position: relative; color: var(--ink-soft);
+  }
+  .steps li::before {
+    counter-increment: s; content: counter(s, upper-roman);
+    position: absolute; left: 18px; top: 15px; font: 700 16px/1.4 "Inter Tight", sans-serif;
+    color: var(--coral-text);
+  }
+  .steps b { color: var(--ink); font-weight: 500; }
+  .get { display: grid; gap: 12px; }
+  .btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 16px 20px; border-radius: 14px; text-decoration: none;
+    background: var(--card); border: 1px solid var(--hair); color: var(--ink);
+  }
+  .btn.main { background: var(--coral); border-color: var(--coral); color: #15140F; }
+  .btn b { font-weight: 500; }
+  .btn small { display: block; font-size: 13px; opacity: .75; }
+  .btn span.arr { font-size: 20px; }
+  .soon { font-size: 15px; color: var(--ink-mute); }
+  .books { columns: 2 240px; column-gap: 28px; padding: 0; margin: 0; list-style: none; }
+  .books li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--hair); }
+  .books .t { font-family: Literata, Georgia, serif; color: var(--ink); }
+  .books .a { font-size: 13px; color: var(--ink-mute); display: block; }
+  footer { padding: 32px 0 56px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-mute); }
+  footer p { color: var(--ink-mute); font-size: 13px; }
+  a { color: var(--coral-text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="meta"><span class="dot"></span> Закрытая бета</div>
+    <h1>Кропка</h1>
+    <p class="lead">Читаешь сам — а книга звучит. Шаги, метель, колокол, дверь — ровно там, где это написано в тексте.</p>
+    <video controls playsinline preload="metadata" poster="poster.jpg">
+      <source src="video.mp4" type="video/mp4">
+    </video>
+    <p class="cap">Ролик, 21 секунда. Со звуком.</p>
+  </header>
+
+  <section id="download">
+    <h2>Скачать</h2>
+    <div class="get" id="links"><p class="soon">Ссылки появятся совсем скоро.</p></div>
+  </section>
+
+  <section>
+    <h2>Как это устроено</h2>
+    <ol class="steps">
+      <li><b>Звук подобран к тексту вручную.</b> Где мы, чьими ушами слышим, что могло звучать в ту эпоху. Где звук не нужен — тишина.</li>
+      <li><b>Звук идёт за твоим чтением, а не за таймером.</b> Читаешь медленнее — сцена длится дольше; перелистнул — звук на месте.</li>
+      <li><b>Только текст и звук.</b> Никакого голоса, который читает за тебя: книгу читаешь ты, «Кропка» подкладывает под неё мир.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Книги</h2>
+    <p>Русская, белорусская и зарубежная классика — школьная программа и не только. Свои книги (EPUB, FB2, PDF и другие) тоже можно читать.</p>
+    <ul class="books">
+      <li><span class="t">Мастер и Маргарита</span><span class="a">Михаил Булгаков</span></li>
+      <li><span class="t">Собачье сердце</span><span class="a">Михаил Булгаков</span></li>
+      <li><span class="t">Шинель</span><span class="a">Николай Гоголь</span></li>
+      <li><span class="t">Гроза</span><span class="a">Александр Островский</span></li>
+      <li><span class="t">Двенадцать</span><span class="a">Александр Блок</span></li>
+      <li><span class="t">Холодная осень</span><span class="a">Иван Бунин</span></li>
+      <li><span class="t">Курган · Бандароўна</span><span class="a">Янка Купала</span></li>
+      <li><span class="t">Літоўскі хутарок</span><span class="a">Максім Гарэцкі</span></li>
+      <li><span class="t">Дзіўная</span><span class="a">Міхась Зарэцкі</span></li>
+      <li><span class="t">Сердце-обличитель</span><span class="a">Эдгар По</span></li>
+      <li><span class="t">Вождь краснокожих · Фараон и хорал</span><span class="a">О. Генри</span></li>
+      <li><span class="t">Закон жизни · Под палубным тентом</span><span class="a">Джек Лондон</span></li>
+      <li><span class="t">Журналистика в Теннесси</span><span class="a">Марк Твен</span></li>
+    </ul>
+  </section>
+
+  <section id="about">
+    <h2>О проекте</h2>
+    <p id="about-text">«Кропка» — школьный проект из Беларуси: читалка, в которой у книги есть звуковой мир. Сейчас идёт закрытое тестирование — отзывы можно оставить прямо в приложении: Настройки → «Написать нам».</p>
+  </section>
+
+  <footer>
+    <p>Тексты — общественное достояние. Звуки — Sonniss GDC Game Audio Bundle. В ролике модель телефона «Samsung Galaxy S22» — highdefinitionsound (sketchfab.com/highdefinitionsound), CC BY 4.0.</p>
+  </footer>
+</div>
+<script>
+  // Ссылки и тексты — в links.json: их меняют, не трогая страницу и QR-код.
+  fetch('links.json', {cache: 'no-store'}).then(r => r.json()).then(cfg => {
+    const box = document.getElementById('links');
+    const items = (cfg.links || []).filter(l => l.url);
+    if (items.length) {
+      box.innerHTML = '';
+      items.forEach((l, i) => {
+        const a = document.createElement('a');
+        a.className = 'btn' + (i === 0 ? ' main' : '');
+        a.href = l.url;
+        a.innerHTML = '<span><b></b><small></small></span><span class="arr">→</span>';
+        a.querySelector('b').textContent = l.title;
+        a.querySelector('small').textContent = l.note || '';
+        box.appendChild(a);
+      });
+    }
+    if (cfg.about) document.getElementById('about-text').textContent = cfg.about;
+  }).catch(() => {});
+</script>
+</body>
+</html>
